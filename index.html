@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MERIDIANO — Relojería independiente</title>
+<meta name="description" content="Sesenta segundos, hechos a mano. Relojería mecánica independiente en la Ciudad de México: calibre propio, doce piezas al año. Experiencia web construida por Claude (Fable 5) — sitio 02 de 25.">
+<meta name="theme-color" content="#f4f1ea">
+<meta property="og:title" content="MERIDIANO — Relojería independiente">
+<meta property="og:description" content="Sesenta segundos, hechos a mano. Calibre propio, doce piezas al año.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gamalabs26.github.io/meridiano/">
+<meta property="og:image" content="https://gamalabs26.github.io/meridiano/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://gamalabs26.github.io/meridiano/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"MERIDIANO — Relojería independiente",
+"description":"Taller ficticio de relojería mecánica en la Ciudad de México. Sitio demostrativo construido por Claude (Fable 5).",
+"address":{"@type":"PostalAddress","addressLocality":"Ciudad de México","addressCountry":"MX"},
+"url":"https://gamalabs26.github.io/meridiano/"}
+</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23f4f1ea'/><circle cx='50' cy='50' r='34' fill='none' stroke='%231c2333' stroke-width='5'/><line x1='50' y1='50' x2='50' y2='26' stroke='%231c2333' stroke-width='5' stroke-linecap='round'/><line x1='50' y1='50' x2='68' y2='58' stroke='%23a97e2f' stroke-width='4' stroke-linecap='round'/></svg>">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=erode@300,400,500&f[]=general-sans@300,400,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ═══════════ LOADER ═══════════ -->
+<div class="loader" id="loader" aria-hidden="true">
+  <svg class="loader-dial" viewBox="0 0 120 120" aria-hidden="true">
+    <circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.25"/>
+    <line class="loader-hand" x1="60" y1="60" x2="60" y2="14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="60" cy="60" r="2.5" fill="currentColor"/>
+  </svg>
+  <span class="loader-word">MERIDIANO</span>
+</div>
+
+<!-- ═══════════ CURSOR ═══════════ -->
+<div class="cursor" id="cursor" aria-hidden="true">
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+</div>
+
+<!-- ═══════════ HEADER ═══════════ -->
+<header class="site-header" id="siteHeader">
+  <a class="wordmark" href="#">MERIDIANO</a>
+  <nav class="header-nav" aria-label="principal">
+    <a href="#calibre" data-hover>Calibre</a>
+    <a href="#coleccion" data-hover>Colección</a>
+    <a href="#precision" data-hover>Precisión</a>
+    <a href="#encargos" data-hover>Encargos</a>
+  </nav>
+  <div class="header-clock mono" id="headerClock" aria-label="hora local">00:00:00</div>
+</header>
+
+<main>
+
+  <!-- ═══════════ HERO ═══════════ -->
+  <section class="hero" id="hero">
+    <canvas class="movt" id="movt" aria-hidden="true"></canvas>
+    <div class="hero-content">
+      <p class="hero-eyebrow mono">RELOJERÍA MECÁNICA INDEPENDIENTE — CIUDAD DE MÉXICO</p>
+      <h1 class="hero-title">
+        <span class="line"><span class="line-inner">Sesenta segundos,</span></span>
+        <span class="line"><span class="line-inner">hechos a <em>mano</em>.</span></span>
+      </h1>
+      <p class="hero-sub">Un calibre propio, doce relojes al año, cero prisa.
+      El mecanismo que ves late con tu hora exacta.</p>
+      <div class="hero-cta">
+        <a class="btn btn-ink" href="#coleccion" data-hover data-magnetic><span>Ver la colección</span></a>
+        <a class="btn btn-line" href="#calibre" data-hover data-magnetic><span>Abrir el calibre</span></a>
+      </div>
+    </div>
+    <div class="hero-foot mono">
+      <span>19.4326° N — 99.1332° O</span>
+      <span class="hero-scroll" aria-hidden="true">EL CALIBRE SE ABRE AL BAJAR<span class="scroll-tick"></span></span>
+      <span>CAL. M-01 — 21,600 VPH</span>
+    </div>
+  </section>
+
+  <!-- ═══════════ MANIFIESTO ═══════════ -->
+  <section class="creed">
+    <p class="creed-text" id="creedText">Un reloj no mide el tiempo: lo fabrica.
+    Cada segundo que ves salió de un banco de madera, entre pinzas y lupas,
+    de unas manos que no se apuran.</p>
+    <div class="creed-meta mono">
+      <span data-reveal>168 COMPONENTES POR CALIBRE</span>
+      <span data-reveal>CINCO AÑOS DE DESARROLLO</span>
+      <span data-reveal>UNA SOLA MESA DE TRABAJO</span>
+    </div>
+  </section>
+
+  <!-- ═══════════ EL CALIBRE (despiece) ═══════════ -->
+  <section class="calibre" id="calibre">
+    <div class="calibre-pin" id="calibrePin">
+      <header class="sec-head">
+        <span class="sec-num mono">01</span>
+        <h2 class="sec-title">El calibre M-01, abierto</h2>
+        <span class="sec-note mono" id="calibreState">DESARMADO — BAJA PARA ENSAMBLARLO</span>
+      </header>
+      <div class="calibre-stage">
+        <canvas id="explode" aria-label="Despiece animado del calibre M-01: platina, tren de engranes, escape y volante, puentes, esfera y agujas"></canvas>
+        <ul class="calibre-labels" aria-hidden="true">
+          <li class="clabel" data-stage="0"><span class="clabel-num mono">P.1</span><div><h3>Platina</h3><p>La base de latón donde vive todo. Perforada a mano, rubí por rubí.</p></div></li>
+          <li class="clabel" data-stage="1"><span class="clabel-num mono">P.2</span><div><h3>Tren de engranes</h3><p>Barrilete, rueda de centro, tercera y segundera: la fuerza baja en relación 1:60.</p></div></li>
+          <li class="clabel" data-stage="2"><span class="clabel-num mono">P.3</span><div><h3>Escape y volante</h3><p>El áncora deja pasar el tiempo a mordidas: seis por segundo, ni una más.</p></div></li>
+          <li class="clabel" data-stage="3"><span class="clabel-num mono">P.4</span><div><h3>Puentes</h3><p>Rayas de Ginebra pulidas al grano. Sostienen el tren sin tocarlo.</p></div></li>
+          <li class="clabel" data-stage="4"><span class="clabel-num mono">P.5</span><div><h3>Esfera y agujas</h3><p>Porcelana de tres capas, agujas azuladas a la flama. La cara pública del asunto.</p></div></li>
+        </ul>
+        <div class="calibre-badge mono" id="calibreBadge">LATIENDO — TU HORA EXACTA</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ COLECCIÓN ═══════════ -->
+  <section class="collection" id="coleccion">
+    <header class="sec-head" data-reveal>
+      <span class="sec-num mono">02</span>
+      <h2 class="sec-title">Doce al año</h2>
+      <span class="sec-note mono">COLECCIÓN MMXXVI — LISTA DE ESPERA ABIERTA</span>
+    </header>
+    <div class="watches">
+      <article class="watch">
+        <div class="watch-media"><img src="img/reloj-uno.webp" alt="Reloj M-01 Porcelana: esfera crema con índices dorados y correa coñac" loading="lazy"></div>
+        <div class="watch-info">
+          <div class="watch-head"><h3 class="watch-name">M-01 <em>Porcelana</em></h3><span class="watch-price mono">$68,000 MXN</span></div>
+          <p class="watch-desc">El primero. Esfera de porcelana quemada tres
+          veces, segundero azulado a la flama.</p>
+          <span class="watch-tag mono">ACERO 38 MM — 6 PIEZAS ESTE AÑO</span>
+        </div>
+      </article>
+      <article class="watch">
+        <div class="watch-media"><img src="img/reloj-dos.webp" alt="Reloj M-01 Tinta: esfera azul marino con agujas dauphine doradas" loading="lazy"></div>
+        <div class="watch-info">
+          <div class="watch-head"><h3 class="watch-name">M-01 <em>Tinta</em></h3><span class="watch-price mono">$72,000 MXN</span></div>
+          <p class="watch-desc">Esfera de laca tinta, nueve capas a pincel.
+          Se ve negra hasta que le da el sol.</p>
+          <span class="watch-tag mono">ACERO 38 MM — 4 PIEZAS ESTE AÑO</span>
+        </div>
+      </article>
+      <article class="watch">
+        <div class="watch-media"><img src="img/reloj-tres.webp" alt="Reloj M-02 Esqueleto: esfera abierta que muestra el mecanismo dorado" loading="lazy"></div>
+        <div class="watch-info">
+          <div class="watch-head"><h3 class="watch-name">M-02 <em>Esqueleto</em></h3><span class="watch-price mono">$114,000 MXN</span></div>
+          <p class="watch-desc">El calibre a la vista, sin esfera que lo tape.
+          Para quien compra el mecanismo, no la cara.</p>
+          <span class="watch-tag mono">ORO ROSA 39 MM — 2 PIEZAS ESTE AÑO</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ═══════════ MACRO ═══════════ -->
+  <section class="macro">
+    <figure class="macro-fig" data-reveal>
+      <div class="media-clip"><img src="img/macro-calibre.webp" alt="Macro del calibre M-01: ruedas de latón, rubíes y tornillos azulados" loading="lazy"></div>
+      <figcaption class="mono">CAL. M-01 — RUBÍES SINTÉTICOS, TORNILLOS AZULADOS A 290 °C, RAYAS DE GINEBRA</figcaption>
+    </figure>
+  </section>
+
+  <!-- ═══════════ PRECISIÓN ═══════════ -->
+  <section class="precision" id="precision">
+    <header class="sec-head" data-reveal>
+      <span class="sec-num mono">03</span>
+      <h2 class="sec-title">La marcha</h2>
+      <span class="sec-note mono">MEDIDA EN SEIS POSICIONES, QUINCE DÍAS</span>
+    </header>
+    <div class="stats">
+      <div class="stat" data-reveal>
+        <span class="stat-num"><span class="count" data-count="21600">0</span></span>
+        <span class="stat-label mono">VIBRACIONES POR HORA</span>
+      </div>
+      <div class="stat" data-reveal>
+        <span class="stat-num"><span class="count" data-count="52">0</span> h</span>
+        <span class="stat-label mono">RESERVA DE MARCHA</span>
+      </div>
+      <div class="stat" data-reveal>
+        <span class="stat-num">±<span class="count" data-count="2">0</span> s</span>
+        <span class="stat-label mono">DESVIACIÓN POR DÍA</span>
+      </div>
+      <div class="stat" data-reveal>
+        <span class="stat-num"><span class="count" data-count="168">0</span></span>
+        <span class="stat-label mono">COMPONENTES</span>
+      </div>
+    </div>
+    <p class="precision-note mono" data-reveal>* EL MECANISMO DEL HERO CORRE EL VOLANTE A MEDIA VELOCIDAD, PARA SUS OJOS. LA HORA ES LA DE VERDAD.</p>
+  </section>
+
+  <!-- ═══════════ TALLER / ENCARGOS ═══════════ -->
+  <section class="commission" id="encargos">
+    <figure class="commission-media" data-reveal>
+      <div class="media-clip"><img src="img/banco-relojero.webp" alt="Banco de relojero con destornilladores de precisión, pinzas y lupa" loading="lazy"></div>
+      <figcaption class="mono">EL BANCO — HERENCIA DEL MAESTRO OROZCO, RESTAURADO EN 2021</figcaption>
+    </figure>
+    <div class="commission-body">
+      <h2 class="commission-title">
+        <span class="line"><span class="line-inner">Tu reloj tarda</span></span>
+        <span class="line"><span class="line-inner">catorce <em>meses</em>.</span></span>
+      </h2>
+      <p class="commission-sub" data-reveal>Y va a durar más que nosotros dos.
+      La lista de espera abre dos veces al año; cada pieza se entrega a mano,
+      en el taller, con su certificado de marcha.</p>
+      <button class="btn btn-ink" id="commissionBtn" data-hover data-magnetic><span>Entrar a la lista de espera</span></button>
+      <p class="commission-note mono" id="commissionNote">PRÓXIMA VENTANA: ENERO — SIN APARTADOS, SIN REVENTA</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="wordmark wordmark--big">MERIDIANO</div>
+    <p class="footer-note">MERIDIANO es un taller ficticio; el sitio es real.
+    Dirección de arte, código, mecanismo generativo en canvas, textos y
+    fotografía IA por <strong>Claude (Fable&nbsp;5)</strong>. Sitio 02/25 de
+    la serie «capacidades extremas».</p>
+    <a class="guide-link" href="guide/" data-hover>
+      <span class="guide-eyebrow mono">¿CÓMO SE HIZO?</span>
+      <span class="guide-big">Leer la guía</span>
+    </a>
+  </div>
+  <div class="footer-bottom mono">
+    <span>MERIDIANO — RELOJERÍA</span>
+    <span>CANVAS 2D + CODEX + GSAP</span>
+    <span>MMXXVI</span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="js/mecanismo.js" defer></script>
+<script src="js/main.js" defer></script>
+</body>
+</html>

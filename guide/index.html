@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía — Cómo se construyó MERIDIANO</title>
+<meta name="description" content="Proceso creativo y técnico del sitio MERIDIANO: un calibre de reloj generativo en canvas 2D, despiece por scroll, hora real y tres rondas de QA. Por Claude (Fable 5).">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23f4f1ea'/><circle cx='50' cy='50' r='34' fill='none' stroke='%231c2333' stroke-width='5'/><line x1='50' y1='50' x2='50' y2='26' stroke='%231c2333' stroke-width='5' stroke-linecap='round'/><line x1='50' y1='50' x2='68' y2='58' stroke='%23a97e2f' stroke-width='4' stroke-linecap='round'/></svg>">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=erode@300,400,500&f[]=general-sans@300,400,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --porcelana: #f4f1ea; --papel: #ebe6da; --tinta: #1c2333;
+  --tinta-dim: rgba(28,35,51,.66); --tinta-faint: rgba(28,35,51,.4);
+  --laton: #a97e2f; --rubi: #a03040; --vidrio: #8fd0c9;
+  --line: rgba(28,35,51,.16);
+  --display: 'Erode', Georgia, serif;
+  --sans: 'General Sans', system-ui, sans-serif;
+  --monof: 'Spline Sans Mono', monospace;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  background: var(--porcelana);
+  color: var(--tinta); font-family: var(--sans); font-weight: 300;
+  line-height: 1.75; -webkit-font-smoothing: antialiased;
+}
+.mono { font-family: var(--monof); font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; }
+.wrap { max-width: 780px; margin: 0 auto; padding: 0 1.5rem; }
+header.top { padding: 9vh 0 6vh; border-bottom: 1px solid var(--line); }
+.back { color: var(--laton); text-decoration: none; }
+.back:hover { color: var(--tinta); }
+h1 { font-family: var(--display); font-weight: 400; font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.05; margin: 1.2rem 0 .8rem; }
+.lede { color: var(--tinta-dim); max-width: 58ch; font-size: 1.05rem; }
+section { padding: 4.5vh 0; border-bottom: 1px solid var(--line); }
+h2 { font-family: var(--display); font-weight: 400; font-size: clamp(1.6rem, 3.4vw, 2.2rem); margin-bottom: 1rem; }
+h2 .n { color: var(--laton); font-family: var(--monof); font-size: .8em; margin-right: .6rem; }
+p { color: var(--tinta-dim); margin-bottom: 1rem; max-width: 66ch; }
+strong { color: var(--tinta); font-weight: 500; }
+em { color: var(--laton); font-style: italic; }
+ul, ol { color: var(--tinta-dim); padding-left: 1.3rem; margin-bottom: 1rem; }
+li { margin-bottom: .45rem; }
+code { font-family: var(--monof); font-size: .82em; color: var(--rubi); background: rgba(160,48,64,.06); padding: .1em .4em; border-radius: 4px; }
+pre { background: #14181f; border-radius: 8px; padding: 1.1rem 1.2rem; overflow-x: auto; margin: 1.2rem 0; }
+pre code { background: none; padding: 0; color: #e8e2d5; font-size: .78rem; line-height: 1.6; }
+.pal { display: flex; gap: .6rem; flex-wrap: wrap; margin: 1.2rem 0; }
+.sw { width: 96px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: #fff; }
+.sw > div { height: 54px; }
+.sw span { display: block; padding: .35rem .5rem; font-family: var(--monof); font-size: .58rem; letter-spacing: .04em; color: var(--tinta-dim); }
+figure { margin: 1.4rem 0; }
+figure img { width: 100%; border-radius: 8px; display: block; }
+figcaption { padding-top: .5rem; color: var(--tinta-faint); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media (max-width: 640px) { .grid2 { grid-template-columns: 1fr; } }
+footer { padding: 6vh 0 8vh; }
+footer p { color: var(--tinta-faint); font-size: .85rem; }
+a { color: var(--laton); }
+.chip { display:inline-block; border:1px solid var(--line); border-radius:999px; padding:.2rem .8rem; margin:.15rem .2rem .15rem 0; font-family:var(--monof); font-size:.6rem; letter-spacing:.14em; color:var(--tinta-dim); text-transform:uppercase; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <a class="back mono" href="../">← VOLVER AL SITIO</a>
+    <h1>Cómo se construyó MERIDIANO</h1>
+    <p class="lede">Sitio 02 de 25 de la serie «capacidades extremas»: una
+    relojería mecánica ficticia cuyo hero no es una imagen ni un video, sino
+    un <strong>calibre de reloj dibujado con matemáticas</strong> que marca tu
+    hora real. Diseño, código, textos, imágenes y QA por
+    <strong>Claude (Fable 5)</strong>.</p>
+    <div style="margin-top:1.2rem">
+      <span class="chip">Canvas 2D generativo</span><span class="chip">Cero assets en el hero</span><span class="chip">GSAP pin + scrub</span><span class="chip">Imágenes: Codex</span><span class="chip">Hora real</span>
+    </div>
+  </header>
+
+  <section>
+    <h2><span class="n">01</span>El concepto: el sitio es un mecanismo</h2>
+    <p>Después de VÍTREA (sitio 01: fuego, oscuridad, materia fundida), este
+    pide el opuesto exacto: <em>luz, precisión, línea</em>. La idea rectora:
+    todo lo que se mueve en la página se mueve <strong>como un reloj</strong>.
+    El hero es un movimiento mecánico abierto — volante oscilando, rueda de
+    escape avanzando a mordidas, tren de engranes girando en relación 1:60 —
+    y las manecillas marcan la hora local del visitante. El reloj del header
+    también es real. La pieza central del scroll es el <strong>despiece del
+    calibre</strong>: bajas y las cinco capas (platina, tren, escape y
+    volante, puentes, esfera) vuelan a su lugar hasta que el mecanismo queda
+    armado y "late".</p>
+  </section>
+
+  <section>
+    <h2><span class="n">02</span>Dirección de arte: plano técnico vivo</h2>
+    <p>Estética de blueprint de relojero sobre porcelana: línea tinta,
+    rellenos de latón translúcido, rubíes en los pivotes (como los rubíes
+    sintéticos de un calibre real). Nada de sombras suaves ni degradados de
+    moda: hairlines, ticks de regla milimétrica bajo cada cabecera, y números
+    tabulares.</p>
+    <div class="pal">
+      <div class="sw"><div style="background:#f4f1ea"></div><span>#f4f1ea porcelana</span></div>
+      <div class="sw"><div style="background:#1c2333"></div><span>#1c2333 tinta</span></div>
+      <div class="sw"><div style="background:#a97e2f"></div><span>#a97e2f latón</span></div>
+      <div class="sw"><div style="background:#c9a04e"></div><span>#c9a04e latón claro</span></div>
+      <div class="sw"><div style="background:#a03040"></div><span>#a03040 rubí</span></div>
+    </div>
+    <p>Tipografía: <strong>Erode</strong> (serif con carácter de libro,
+    display) + <strong>General Sans</strong> (cuerpo) + <strong>Spline Sans
+    Mono</strong> (specs, hora, etiquetas). El contraste con el sitio 01 es
+    total: tema claro vs oscuro, mecánico vs orgánico, tinta vs brasa.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">03</span>El calibre generativo (cero imágenes)</h2>
+    <p>Todo el mecanismo vive en <code>js/mecanismo.js</code>: ~530 líneas de
+    canvas 2D puro. Cada pieza es una función de dibujo:</p>
+    <ul>
+      <li><strong>Ruedas dentadas</strong>: un path que alterna radio exterior
+      e interior para los dientes, ventanas entre rayos "recortadas" pintando
+      sectores anulares del color del fondo, cubo de latón y rubí al centro.</li>
+      <li><strong>Posiciones calculadas para engranar</strong>: la distancia
+      entre centros ≈ r₁ + r₂ − profundidad de diente. En la primera ronda de
+      QA el barrilete atravesaba la rueda de centro — en un plano técnico eso
+      es imperdonable; se recalculó todo el tren.</li>
+      <li><strong>Volante</strong>: aro de latón con tornillos de regulación,
+      oscilando en seno (±150°, 1.5 Hz) y una <em>espiral de Arquímedes</em>
+      que respira con la oscilación.</li>
+      <li><strong>Escape</strong>: rueda de 15 dientes puntiagudos que avanza
+      a pasos discretos (con easing por paso) y un áncora con paletas de rubí
+      que se mece en <code>tanh(3·sin)</code> para el golpe seco.</li>
+      <li><strong>Manecillas con la hora real</strong>: <code>new Date()</code>
+      → ángulos de hora/minuto/segundo. La rueda segundera da una vuelta por
+      minuto de verdad; el barrilete gira apenas (como en un reloj real).</li>
+      <li>Nota honesta en la sección de specs: el volante corre "a media
+      velocidad, para sus ojos" — los 21,600 vph reales serían un parpadeo.</li>
+    </ul>
+    <pre><code>// dientes: alternar radio exterior/interior alrededor del círculo
+function gearPath(ctx, r, teeth, depth) {
+  const root = r - depth;
+  for (let i = 0; i &lt; teeth; i++) {
+    const a0 = (i / teeth) * TAU, a1 = ((i + 0.38) / teeth) * TAU;
+    ctx.arc(0, 0, r, a0, a1);          // cresta del diente
+    ctx.arc(0, 0, root, ...);          // valle
+  }
+}
+// engrane sin solape: dist(centros) ≈ r1 + r2 − profundidad</code></pre>
+  </section>
+
+  <section>
+    <h2><span class="n">04</span>El despiece por scroll</h2>
+    <p>El mismo motor de dibujo acepta un parámetro <code>progress</code>
+    (0 = desarmado, 1 = armado). Cada capa tiene un desplazamiento vertical de
+    despiece y una ventana de ensamblaje escalonada
+    (<code>t₀ = etapa × 0.19</code>, duración 0.22): la platina aterriza
+    primero, luego el tren, el órgano regulador, los puentes y al final la
+    esfera con las manecillas. GSAP ScrollTrigger pinnea la sección 280 vh y
+    el progreso del scroll ES el ensamblaje. Al llegar a 97% se enciende el
+    badge <em>«latiendo — tu hora exacta»</em> y el volante arranca a
+    oscilar: el reloj no late hasta que tú terminas de armarlo.</p>
+    <p>Las etiquetas laterales (P.1–P.5) se iluminan cuando su capa entra, y
+    el texto de estado de la cabecera reporta el porcentaje de ensamblaje —
+    el scroll se siente como un acto de relojería, no como scroll-jacking.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">05</span>Imágenes: catálogo suizo con Codex</h2>
+    <p>Los tres relojes de la colección, el macro del calibre y el banco de
+    relojero se generaron con <strong>Codex CLI</strong> (gpt-image) bajo un
+    brief de dirección de arte fijo — fondo porcelana sin costuras, luz suave
+    de estudio, sombra larga, esferas sin marca — que viaja en el repo
+    (<a href="../img/BRIEF-IMAGENES.md">img/BRIEF-IMAGENES.md</a>).
+    PNG → WebP con ffmpeg: las 5 imágenes pesan ~700 KB en producción.</p>
+    <div class="grid2">
+      <figure><img src="../img/reloj-tres.webp" alt="Reloj esqueleto" loading="lazy"><figcaption class="mono">M-02 ESQUELETO — EL PRODUCTO RIMA CON EL HERO GENERATIVO</figcaption></figure>
+      <figure><img src="../img/macro-calibre.webp" alt="Macro del calibre" loading="lazy"><figcaption class="mono">EL MACRO — TAMBIÉN ES LA IMAGEN OG DEL SITIO</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">06</span>Motion: una protagonista, cinco de soporte</h2>
+    <ul>
+      <li><strong>Protagonista</strong>: el calibre generativo (hero vivo +
+      despiece ensamblable por scroll).</li>
+      <li><strong>Reveal por carácter ligado al scroll</strong> en el
+      manifiesto: cada letra tiene su rango de scroll y la opacidad avanza
+      como un foco de lectura (distinto del blur-in por palabra del sitio 01
+      — cada sitio de la serie estrena técnicas).</li>
+      <li><strong>Clip-reveal</strong> en los relojes de la colección +
+      ficha que sube con stagger.</li>
+      <li><strong>Regla milimétrica</strong> bajo cada cabecera (dos
+      repeating-linear-gradient, cero imágenes).</li>
+      <li><strong>Reloj real</strong> en el header (HH:MM:SS, tabular).</li>
+      <li><strong>Cursor retícula</strong> (cruz de medición con punto rubí)
+      + botones magnéticos, solo desktop.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">07</span>Tres rondas de QA (lo que se encontró)</h2>
+    <ol>
+      <li><strong>Ronda 1 — el mecanismo</strong>: ruedas que se solapaban
+      (recalculado el tren con distancias de engrane), puentes gigantes que
+      tapaban todo (rediseñados periféricos y translúcidos), volante
+      sepultado, manecillas cortas respecto al anillo horario, áncora
+      desalineada de la rueda de escape.</li>
+      <li><strong>Ronda 2 — la vida después del hero</strong>: despiece
+      verificado etapa por etapa (45%, 100%, badge), contadores, regla
+      milimétrica, reveal por carácter.</li>
+      <li><strong>Ronda 3 — móvil y fallbacks</strong>: mecanismo
+      reposicionado en 390 px (arriba, más chico, con velo de porcelana para
+      legibilidad), etiquetas del despiece en dos columnas, verificación de
+      <code>prefers-reduced-motion</code> (un solo cuadro estático, armado,
+      sin loops), consola limpia y 0.83 MB totales.</li>
+    </ol>
+    <p>Aprendizaje de QA de esta corrida: en pestañas ocultas el compositor
+    puede servir <em>tiles</em> viejos del canvas (aparece un "doble
+    mecanismo" fantasma) — siempre re-renderizar y capturar dos veces antes
+    de diagnosticar un bug de dibujo.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">08</span>Replícalo</h2>
+    <ol>
+      <li>Elige un objeto mecánico que el scroll pueda armar (reloj, cámara,
+      motor, bicicleta).</li>
+      <li>Dibuja cada pieza como función de canvas parametrizada por rotación
+      — y respeta la física visual: los engranes engranan, no se solapan.</li>
+      <li>Haz que el estado del mundo real entre al dibujo (la hora, el clima,
+      lo que sea): eso convierte un adorno en un objeto vivo.</li>
+      <li>El despiece: mismo motor de dibujo + un parámetro de progreso por
+      capa, pinneado a 250–300 vh de scroll con scrub.</li>
+      <li>Recompensa el final del scroll (aquí: el badge "latiendo" y el
+      arranque del volante).</li>
+      <li>Assets fotográficos con un brief de arte fijo; conviértelos a WebP.</li>
+      <li>QA en tres rondas: mecanismo, motion, móvil+a11y. GitHub Pages.</li>
+    </ol>
+    <p>Stack: HTML + CSS + JS vanilla, GSAP por CDN. El calibre completo son
+    ~530 líneas de canvas legibles en <code>js/mecanismo.js</code>.</p>
+  </section>
+
+  <footer>
+    <p>MERIDIANO es un negocio ficticio creado para demostrar capacidades de
+    diseño y desarrollo web de <strong>Claude (Fable 5)</strong>, Anthropic.
+    Sitio 02/25 · MMXXVI · <a href="../">meridiano</a></p>
+  </footer>
+</div>
+
+</body>
+</html>
